@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar de Balanços — Auditoria assistiva</title>
+<style>
+  :root {
+    --fundo: #0f1420;
+    --cartao: #1a2233;
+    --borda: #2a3550;
+    --texto: #e8ecf5;
+    --texto-suave: #9aa7c0;
+    --acento: #4f8cff;
+    --critica: #ff5c5c;
+    --grave: #ff9f43;
+    --atencao: #f7d354;
+    --info: #7ec8ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.55;
+    padding: clamp(0.75rem, 3vw, 2rem);
+  }
+  .container { max-width: 56rem; margin: 0 auto; }
+  header { margin-bottom: 1.25rem; }
+  h1 { font-size: clamp(1.4rem, 4.5vw, 2rem); letter-spacing: -0.02em; }
+  h1 span { color: var(--acento); }
+  .sub { color: var(--texto-suave); font-size: clamp(0.85rem, 2.5vw, 1rem); margin-top: 0.25rem; }
+  .aviso {
+    background: var(--cartao); border: 1px solid var(--borda);
+    border-left: 4px solid var(--acento);
+    border-radius: 0.5rem; padding: 0.6rem 0.9rem; margin: 1rem 0;
+    font-size: 0.85rem; color: var(--texto-suave);
+  }
+  .painel {
+    background: var(--cartao); border: 1px solid var(--borda);
+    border-radius: 0.75rem; padding: clamp(0.9rem, 3vw, 1.4rem);
+  }
+  .campo { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  select, button {
+    font: inherit; padding: 0.55rem 0.8rem; border-radius: 0.5rem;
+    border: 1px solid var(--borda); background: #10182a; color: var(--texto);
+  }
+  select { flex: 1; min-width: 12rem; }
+  button {
+    background: var(--acento); border: none; color: #fff; cursor: pointer;
+    font-weight: 600; padding: 0.55rem 1.4rem;
+  }
+  button:disabled { opacity: 0.5; cursor: wait; }
+  button.secundario { background: #223052; }
+  #saida { margin-top: 1rem; }
+  .vazio { color: var(--texto-suave); font-size: 0.9rem; padding: 1rem 0; }
+  .resumo {
+    border: 1px solid var(--borda); border-radius: 0.5rem;
+    padding: 0.8rem 1rem; margin-bottom: 1rem; background: #141b2c;
+  }
+  .metricas {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.6rem; margin-bottom: 1rem;
+  }
+  .metrica {
+    border: 1px solid var(--borda); border-radius: 0.5rem; padding: 0.5rem 0.7rem;
+    font-size: 0.8rem;
+  }
+  .metrica b { display: block; font-size: 1.05rem; margin-top: 0.15rem; }
+  .metrica span { color: var(--texto-suave); }
+  .flag {
+    border: 1px solid var(--borda); border-left-width: 4px;
+    border-radius: 0.5rem; padding: 0.7rem 0.9rem; margin-bottom: 0.6rem;
+    background: #141b2c;
+  }
+  .flag.critica { border-left-color: var(--critica); }
+  .flag.grave   { border-left-color: var(--grave); }
+  .flag.atencao { border-left-color: var(--atencao); }
+  .flag.info    { border-left-color: var(--info); }
+  .flag header {
+    display: flex; justify-content: space-between; gap: 0.5rem;
+    flex-wrap: wrap; margin-bottom: 0.3rem; align-items: center;
+  }
+  .flag h3 { font-size: 0.95rem; }
+  .sev {
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+    padding: 0.15rem 0.5rem; border-radius: 99px; letter-spacing: 0.04em;
+  }
+  .sev.critica { background: var(--critica); color: #1a0505; }
+  .sev.grave   { background: var(--grave); color: #261302; }
+  .sev.atencao { background: var(--atencao); color: #26200a; }
+  .sev.info    { background: var(--info); color: #0a1a26; }
+  .flag p { font-size: 0.85rem; color: var(--texto); }
+  .flag .evidencia { color: var(--texto-suave); font-size: 0.8rem; margin-top: 0.3rem; }
+  .flag .hitl {
+    margin-top: 0.5rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;
+  }
+  .erro { border-left-color: var(--critica); color: var(--critica); }
+  footer { margin-top: 1.5rem; color: var(--texto-suave); font-size: 0.75rem; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Radar <span>de Balanços</span></h1>
+    <p class="sub">Auditoria assistiva de indicadores financeiros públicos — sinaliza red flags, nunca recomenda investimento.</p>
+  </header>
+
+  <div class="aviso">
+    ⚠️ Ferramenta educacional de análise de dados públicos (CVM/Banco Central).
+    Não constitui recomendação de investimento. A decisão é sempre sua.
+  </div>
+
+  <div class="painel">
+    <div class="campo">
+      <select id="instituicao" aria-label="Instituição"></select>
+      <select id="arquitetura" aria-label="Arquitetura">
+        <option value="multiagente">Multiagente (blackboard)</option>
+        <option value="workflow">Workflow fixo</option>
+        <option value="agente">Agente único</option>
+      </select>
+      <button id="rodar">Auditar</button>
+    </div>
+    <div id="saida"><p class="vazio">Escolha uma instituição e clique em <b>Auditar</b>.</p></div>
+  </div>
+
+  <footer>
+    Projeto Final — IA Agêntica 2026.2 · Blackboard emergente ·
+    fontes: dados abertos CVM + IF.data/Banco Central
+  </footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const SEVERIDADES = { critica: "Crítica", grave: "Grave", atencao: "Atenção", info: "Info" };
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function fmt(n) {
+  return (n === null || n === undefined) ? "—" : n.toLocaleString("pt-BR");
+}
+
+async function carregarInstituicoes() {
+  const resp = await fetch("/api/instituicoes");
+  const lista = await resp.json();
+  $("instituicao").innerHTML = lista.map(
+    (i) => `<option value="${esc(i.nome)}">${esc(i.nome)}</option>`
+  ).join("");
+}
+
+function renderFlag(f, comHITL) {
+  const hitl = comHITL && f.requer_aprovacao_humana ? `
+    <div class="hitl">
+      <span>🔔 Requer revisão humana:</span>
+      <button class="secundario" data-aprovar="${esc(f.codigo)}">Confirmar</button>
+      <button class="secundario" data-recusar="${esc(f.codigo)}">Recusar</button>
+    </div>` : "";
+  return `
+    <div class="flag ${esc(f.severidade)}">
+      <header>
+        <h3>${esc(f.codigo)} · ${esc(f.titulo)}</h3>
+        <span class="sev ${esc(f.severidade)}">${SEVERIDADES[f.severidade] || esc(f.severidade)}</span>
+      </header>
+      <p>${esc(f.descricao)}</p>
+      <p class="evidencia">Evidência: ${esc(f.evidencia)} · fonte: ${esc(f.fonte)}</p>
+      ${hitl}
+    </div>`;
+}
+
+let ULTIMO = null;
+
+function render(rel) {
+  const m = rel.metricas || {};
+  const pendentes = (rel.flags || []).some((f) => f.requer_aprovacao_humana);
+  $("saida").innerHTML = `
+    <div class="resumo">
+      <b>${esc(rel.instituicao)}</b> · arquitetura <b>${esc(rel.arquitetura)}</b>
+      <p style="margin-top:.4rem">${esc(rel.resumo)}</p>
+    </div>
+    <div class="metricas">
+      <div class="metrica"><span>Basiléia (últ.)</span><b>${fmt(m.basileia_ultimo)}%</b></div>
+      <div class="metrica"><span>Basiléia mín.</span><b>${fmt(m.basileia_min5)}%</b></div>
+      <div class="metrica"><span>Cobertura</span><b>${fmt(m.cobertura_ultimo)}%</b></div>
+      <div class="metrica"><span>Lucro médio</span><b>R$ ${fmt(m.lucro_tmedio)} mi</b></div>
+      <div class="metrica"><span>Anos c/ prejuízo</span><b>${fmt(m.anos_prejuizo)}</b></div>
+    </div>
+    ${(rel.flags || []).map((f) => renderFlag(f, true)).join("") || '<p class="vazio">Nenhuma red flag detectada.</p>'}
+    ${pendentes ? '<button class="secundario" id="finalizar" disabled>Finalize a revisão acima</button>'
+                : '<button class="secundario" id="finalizar">Publicar relatório</button>'}
+  `;
+  document.querySelectorAll("[data-aprovar]").forEach((b) =>
+    b.onclick = () => decidir(b.dataset.aprovar, true));
+  document.querySelectorAll("[data-recusar]").forEach((b) =>
+    b.onclick = () => decidir(b.dataset.recusar, false));
+  const fin = $("finalizar");
+  if (fin && !fin.disabled) fin.onclick = () =>
+    alert("Relatório publicado (demo): flags gravadas no rastro de auditoria.");
+}
+
+async function decidir(codigo, aprovar) {
+  if (!ULTIMO) return;
+  ULTIMO.aprovacoes = ULTIMO.aprovacoes || {};
+  ULTIMO.aprovacoes[codigo] = aprovar;
+  const resp = await fetch("/api/aprovar", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ relatorio: ULTIMO, aprovacoes: ULTIMO.aprovacoes }),
+  });
+  if (resp.ok) render(await resp.json());
+}
+
+async function auditar() {
+  const btn = $("rodar");
+  btn.disabled = true;
+  btn.textContent = "Auditando…";
+  $("saida").innerHTML = '<p class="vazio">Executando agentes…</p>';
+  try {
+    const resp = await fetch("/api/auditar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        instituicao: $("instituicao").value,
+        arquitetura: $("arquitetura").value,
+      }),
+    });
+    const dados = await resp.json();
+    if (!resp.ok) {
+      $("saida").innerHTML = `<div class="flag erro"><p>${esc(dados.detail || "Erro na auditoria")}</p></div>`;
+      return;
+    }
+    ULTIMO = dados;
+    render(dados);
+  } catch (e) {
+    $("saida").innerHTML = `<div class="flag erro"><p>Falha de rede: ${esc(e)}</p></div>`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Auditar";
+  }
+}
+
+$("rodar").onclick = auditar;
+carregarInstituicoes();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "nome": "Banco Cifra S.A.",
+  "cnpj": "00.000.000/0001-03",
+  "segmento": "Banco comercial (lista)",
+  "series": [
+    {
+      "indicador": "indice_basileia",
+      "unidade": "%",
+      "valores": {"2021": 12.4, "2022": 12.9, "2023": 13.1, "2024": 12.8},
+      "fonte": "bacen_ifdata"
+    },
+    {
+      "indicador": "cobertura",
+      "unidade": "%",
+      "valores": {"2021": 142.0, "2022": 131.0, "2023": 119.0, "2024": 108.0},
+      "fonte": "bacen_ifdata"
+    },
+    {
+      "indicador": "lucro_liquido",
+      "unidade": "R$ mi",
+      "valores": {"2021": 210.0, "2022": 224.0, "2023": 240.0, "2024": 251.0},
+      "fonte": "bacen_ifdata"
+    }
+  ],
+  "eventos": [
+    {"data": "2025-08-01", "titulo": "Auditoria externa emite ressalva sobre suficiência de provisões para crédito", "fonte": "cvm_cia_aberta"},
+    {"data": "2025-02-14", "titulo": "CVM abre inquérito sobre divulgação tempestiva de fato relevante", "fonte": "cvm_cia_aberta"}
+  ]
+}

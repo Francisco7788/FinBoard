@@ -1,0 +1,29 @@
+{
+  "nome": "Banco Sólido S.A.",
+  "cnpj": "00.000.000/0001-01",
+  "segmento": "Banco múltiplo (lista)",
+  "series": [
+    {
+      "indicador": "indice_basileia",
+      "unidade": "%",
+      "valores": {"2021": 14.8, "2022": 14.9, "2023": 15.1, "2024": 15.0, "2025": 15.3},
+      "fonte": "bacen_ifdata"
+    },
+    {
+      "indicador": "cobertura",
+      "unidade": "%",
+      "valores": {"2021": 118.0, "2022": 120.0, "2023": 124.0, "2024": 127.0, "2025": 131.0},
+      "fonte": "bacen_ifdata"
+    },
+    {
+      "indicador": "lucro_liquido",
+      "unidade": "R$ mi",
+      "valores": {"2021": 420.0, "2022": 460.0, "2023": 505.0, "2024": 551.0, "2025": 612.0},
+      "fonte": "bacen_ifdata"
+    }
+  ],
+  "eventos": [
+    {"data": "2025-03-15", "titulo": "Divulgação de resultado anual acima do consentimento de mercado", "fonte": "cvm_cia_aberta"},
+    {"data": "2024-11-02", "titulo": "Aumento de capital aprovado pela assembleia", "fonte": "cvm_cia_aberta"}
+  ]
+}

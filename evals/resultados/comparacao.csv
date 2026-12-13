@@ -1,0 +1,4 @@
+arquitetura,acerto,latencia_media_s,chamadas_media,tokens_medio,custo_total_usd
+workflow,1.0,14.822,1.3,223.0,0.0008016
+agente,0.5,19.031,5.0,40.0,0.0001452
+multiagente,0.83,431.12,2.0,107.0,0.0003864

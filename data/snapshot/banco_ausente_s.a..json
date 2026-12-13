@@ -1,0 +1,26 @@
+{
+  "nome": "Banco Ausente S.A.",
+  "cnpj": "00.000.000/0001-04",
+  "segmento": "Banco de nicho (não listado)",
+  "series": [
+    {
+      "indicador": "indice_basileia",
+      "unidade": "%",
+      "valores": {"2021": 15.0, "2023": 15.4, "2025": 14.2},
+      "fonte": "bacen_ifdata"
+    },
+    {
+      "indicador": "cobertura",
+      "unidade": "%",
+      "valores": {"2021": 130.0, "2022": 128.0, "2023": 125.0, "2024": 122.0, "2025": 121.0},
+      "fonte": "bacen_ifdata"
+    },
+    {
+      "indicador": "lucro_liquido",
+      "unidade": "R$ mi",
+      "valores": {"2021": 40.0, "2022": 38.0, "2023": 41.0, "2024": 44.0, "2025": 47.0},
+      "fonte": "bacen_ifdata"
+    }
+  ],
+  "eventos": []
+}

@@ -1,0 +1,9 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+httpx>=0.27
+langgraph>=0.2
+langchain>=0.3
+
+# deploy com modelo real (opcional em dev):
+# langchain-openai>=0.2

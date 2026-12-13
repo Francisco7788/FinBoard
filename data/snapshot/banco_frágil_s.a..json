@@ -1,0 +1,29 @@
+{
+  "nome": "Banco Frágil S.A.",
+  "cnpj": "00.000.000/0001-02",
+  "segmento": "Banco comercial (não listado)",
+  "series": [
+    {
+      "indicador": "indice_basileia",
+      "unidade": "%",
+      "valores": {"2021": 13.2, "2022": 12.1, "2023": 10.4, "2024": 9.2},
+      "fonte": "bacen_ifdata"
+    },
+    {
+      "indicador": "cobertura",
+      "unidade": "%",
+      "valores": {"2021": 105.0, "2022": 96.0, "2023": 87.0, "2024": 74.0},
+      "fonte": "bacen_ifdata"
+    },
+    {
+      "indicador": "lucro_liquido",
+      "unidade": "R$ mi",
+      "valores": {"2021": 85.0, "2022": 40.0, "2023": -60.0, "2024": -130.0},
+      "fonte": "bacen_ifdata"
+    }
+  ],
+  "eventos": [
+    {"data": "2025-06-10", "titulo": "Intervenção do Banco Central aponta insuficiência de capital", "fonte": "bacen_ifdata"},
+    {"data": "2024-09-20", "titulo": "Aumento de capital suspenso por falta de adquirentes", "fonte": "mercado"}
+  ]
+}
