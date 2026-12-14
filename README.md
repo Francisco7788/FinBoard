@@ -273,8 +273,18 @@ Desenvolvimento local: `PYTHONPATH=src uvicorn app.main:app --reload`.
 
 ```bash
 pip install -r requirements.txt
-python -m pytest tests/ -q        # 35 testes (núcleo + parser + guardrails + integração das 3 arquiteturas)
+python -m pytest tests/ -q        # 46 testes (núcleo + parser + guardrails + roteamento + integração das 3 arquiteturas)
 python evals/rodar_evals.py       # comparação com stub (rápida, reprodutível)
 RADAR_LLM_BACKEND=ollama python evals/rodar_evals.py --real   # com Qwen local
 ```
 
+## Tópicos da disciplina cobertos
+
+Saída estruturada (Pydantic em toda a cadeia) · prompt engineering e gestão
+de contexto (blackboard no prompt dinâmico) · ferramentas/function calling ·
+planejamento e reflexão (plano do agente, parecer com confiança) · workflows e
+agentes com LangGraph · RAG no pipeline narrativo (eventos → contexto) · MCP
+(ferramentas isoladas atrás de contrato único) · guardrails · HITL ·
+observabilidade (rastro por ferramenta, evals com métricas) · multiagente
+emergente (blackboard, estigmergia, quebra de simetria — aula 21) · comparação
+de arquiteturas (lab 04).
