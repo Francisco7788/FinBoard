@@ -32,6 +32,10 @@ def provedor() -> SnapshotProvider:
 def test_laco_multiagente_gasta_credito_e_publica_parecer(provedor):
     """O laço de decisão chama ferramentas (gasta crédito) e termina em parecer."""
     # sequência: ferramenta → ferramenta → nota → parecer
+    # uma FILA POR AGENTE (chave = "do agente Agente-N"): os agentes rodam em
+    # threads paralelas e consomem a MESMA sequência; com fila única eles
+    # disputam as respostas em corrida e o teste falhava ~20% das execuções
+    # (um agente recebia "parecer" de primeira e não gastava crédito).
     decisoes = [
         '{"acao": "ferramenta", "nome": "carregar_series", "instituicao": "Banco Frágil S.A."}',
         '{"acao": "ferramenta", "nome": "regras_red_flags", "instituicao": "Banco Frágil S.A."}',
@@ -40,7 +44,9 @@ def test_laco_multiagente_gasta_credito_e_publica_parecer(provedor):
         '"descricao": "Basiléia em queda", "evidencia": "9.2% em 2024", '
         '"severidade": "grave", "fonte": "mercado"}], "resumo": "Sinais de alerta na solvência."}',
     ]
-    llm = LLMStub({"Passo de decisão": decisoes})
+    llm = LLMStub({
+        f"do agente Agente-{i}": decisoes for i in (1, 2)
+    })
     ma = SistemaMultiagente(provedor, llm, n_agentes=2)
     rel = ma.auditar("Banco Frágil S.A.")
 
