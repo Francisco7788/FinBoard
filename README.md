@@ -265,7 +265,7 @@ contribuição marginal (Exercício 2 da aula 21).
   severidade e botões de revisão humana (confirmar/recusar).
 - **Container**: `docker build -t radar . && docker run -p 8000:8000 radar`
   (o `Dockerfile` copia app/src/data; `PYTHONPATH=/app/src`).
-- **Link do deploy**: (preencher com o link do grupo no dia da apresentação — ex. Render/Railway/Fly.io)
+- **Link do deploy**: https://finboard-427o.onrender.com (Render, Docker, backend stub; Qwen local para dev/evals)
 
 Desenvolvimento local: `PYTHONPATH=src uvicorn app.main:app --reload`.
 
